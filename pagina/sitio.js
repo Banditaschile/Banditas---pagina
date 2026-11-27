@@ -1,3 +1,58 @@
+// BLACK FRIDAY 2026 (27 al 29 de noviembre). Precio oferta en los productos de la lista.
+// Se apaga solo el lunes 30-11-2026 a las 00:00 (hora de Chile) y todo vuelve al precio normal.
+// Para agregar un producto: sumar su nombre de la dirección (lo que va después de /producto/) y el % de descuento.
+// Para sacarlo antes: borrar este bloque completo, hasta "FIN BLACK FRIDAY".
+(function(){
+  var OFERTAS = {
+    'chaleco-de-lana-rita': 40
+  };
+  if (Date.now() >= Date.parse('2026-11-30T00:00:00-03:00')) return;
+  var plata = function(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var rebajar = function(p, d){ return Math.round(p * (100 - d) / 1000) * 10; };
+  var limpio = function(h){ return (h || '').replace(/\.html$|\/$/, ''); };
+  var css = document.createElement('style');
+  css.textContent =
+    '.ficha .precio s,.precio-grande s{color:var(--texto-2);font-weight:400;margin-right:.4em}' +
+    '.precio-black{color:#0e0e0e;font-weight:700}' +
+    '.ficha-foto{position:relative}' +
+    '.sello-black{position:absolute;left:10px;top:10px;z-index:2;background:#0e0e0e;color:#d4a92a;font:600 12px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 9px}' +
+    '.rotulo-black{display:inline-block;width:fit-content;justify-self:start;align-self:flex-start;background:#0e0e0e;color:#d4a92a;font:600 13px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;margin:0 0 6px}';
+  document.head.appendChild(css);
+
+  // tarjetas de producto (inicio, Todo, "también te puede gustar")
+  document.querySelectorAll('a.ficha').forEach(function(f){
+    var d = OFERTAS[limpio((f.getAttribute('href') || '').split('/producto/')[1])];
+    var antes = +f.dataset.precio;
+    if (!d || !antes) return;
+    var ahora = rebajar(antes, d);
+    f.dataset.precio = ahora;
+    var pr = f.querySelector('.precio');
+    if (pr) pr.innerHTML = '<s>' + plata(antes) + '</s><span class="precio-black">' + plata(ahora) + '</span>';
+    var foto = f.querySelector('.ficha-foto');
+    if (foto) foto.insertAdjacentHTML('beforeend', '<span class="sello-black">Black −' + d + '%</span>');
+  });
+
+  // página del producto
+  var d = OFERTAS[limpio(location.pathname.split('/producto/')[1])];
+  var grande = document.querySelector('.precio-grande');
+  if (!d || !grande) return;
+  var nodo = Array.prototype.filter.call(grande.childNodes, function(n){ return n.nodeType === 3 && /\d/.test(n.nodeValue); })[0];
+  if (!nodo) return;
+  var antes = +nodo.nodeValue.replace(/\D/g, '');
+  var ahora = rebajar(antes, d);
+  var span = document.createElement('span');
+  span.innerHTML = '<s>' + plata(antes) + '</s><span class="precio-black">' + plata(ahora) + '</span>';
+  grande.replaceChild(span, nodo);
+  grande.insertAdjacentHTML('beforebegin', '<p class="rotulo-black">Black Friday · ' + d + '% dcto</p>');
+  var pedir = document.getElementById('pedir');
+  if (pedir && pedir.dataset.base) {
+    pedir.dataset.base = pedir.dataset.base.replace(plata(antes), plata(ahora) + ' (precio Black Friday)');
+    var t = document.querySelector('#form-compra input[name=talla]:checked');
+    var texto = pedir.dataset.base + (t ? ' Talla: ' + (t.value === 'TU' ? 'única' : t.value) + '.' : '');
+    pedir.href = pedir.href.split('?')[0] + '?text=' + encodeURIComponent(texto);
+  }
+})();
+// FIN BLACK FRIDAY
 
 // Mejoras con JavaScript. Todo el contenido funciona sin él.
 (function(){
