@@ -14,7 +14,9 @@
     'chaqueta-de-jeans-belle': 20,
     'chaqueta-militar-casperino': 40,
     'chaqueta-de-lino-marvel': 30,
-    'blazer-santa-trinita': 20
+    'blazer-santa-trinita': 20,
+    'chaleco-sangiovese': 40,
+    'chaqueta-kimono-chilled': 20
   };
   if (Date.now() >= Date.parse('2026-11-30T00:00:00-03:00')) return;
   var plata = function(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
