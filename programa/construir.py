@@ -129,7 +129,7 @@ PIE = f'''
     <div class="legal"><span><b>Banditas Chile</b> · desde Marsella</span><span>Precios en pesos chilenos, IVA incluido</span><span>© 2026 Banditas Chile</span></div>
   </div>
 </footer>
-<script src="/sitio.js" defer></script>'''
+<script src="/sitio.js?v=bf2811" defer></script>'''
 
 # Contador de visitas: en Cloudflare se activa desde el panel (Web Analytics), sin tocar este programa.
 def documento(titulo, cuerpo, actual='', descripcion='', clase=''):
