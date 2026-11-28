@@ -19,7 +19,8 @@
     'chaqueta-kimono-chilled': 20,
     'jardinera-de-jeans-materdei': 20,
     'vestido-largo-monclaire': 10,
-    'pantalon-vintage-ventura': 30
+    'pantalon-vintage-ventura': 30,
+    'pantalon-militar-fiffidi': 30
   };
   if (Date.now() >= Date.parse('2026-11-30T00:00:00-03:00')) return;
   var plata = function(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
