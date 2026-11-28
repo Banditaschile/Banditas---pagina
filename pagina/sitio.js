@@ -4,7 +4,17 @@
 // Para sacarlo antes: borrar este bloque completo, hasta "FIN BLACK FRIDAY".
 (function(){
   var OFERTAS = {
-    'chaleco-de-lana-rita': 40
+    'chaleco-de-lana-rita': 40,
+    'bermuda-de-jeans-posillipo': 20,
+    'enterito-de-jeans-spinne': 25,
+    'jeans-hamal': 20,
+    'pantalon-de-buzo-marble': 40,
+    'vestido-canguro-terrano': 40,
+    'blusa-de-encaje-torrone': 40,
+    'chaqueta-de-jeans-belle': 20,
+    'chaqueta-militar-casperino': 40,
+    'chaqueta-de-lino-marvel': 30,
+    'blazer-santa-trinita': 20
   };
   if (Date.now() >= Date.parse('2026-11-30T00:00:00-03:00')) return;
   var plata = function(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
