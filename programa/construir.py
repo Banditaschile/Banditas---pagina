@@ -199,10 +199,10 @@ def portada(productos):
     cuerpo = f'''
   <section class="wrap hero" aria-labelledby="titulo">
     <div class="hero-foto hero-pila" aria-label="Fotos de la colección">
-      <img src="/img/hero-1-1.jpg" alt="Polera French y jeans anchos, saludando" width="900" height="1200" fetchpriority="high">
-      <img src="/img/hero-2-1.jpg" alt="Musculosa de lino y bermudas de jeans con crochet" width="900" height="1200" loading="lazy">
-      <img src="/img/hero-3-1.jpg" alt="Jardinera de jeans, sentada en un tarro de zinc" width="900" height="1200" loading="lazy">
-      <img src="/img/hero-4-1.jpg" alt="Polera con estrella, en estudio" width="900" height="1200" loading="lazy">
+      <img src="/img/portada-dic-1.jpg" alt="Vestido Namrek azul con flores, girando la falda" width="900" height="1200" fetchpriority="high">
+      <img src="/img/portada-dic-2.jpg" alt="Blusa blanca con bolsillos y falda de tul color caramelo" width="900" height="1200" loading="lazy">
+      <img src="/img/portada-dic-3.jpg" alt="Polerón Love verde y bermudas de jeans anchas" width="900" height="1200" loading="lazy">
+      <img src="/img/portada-dic-4.jpg" alt="Polera verde Anticons de espalda, con bermudas de jeans claras" width="900" height="1200" loading="lazy">
     </div>
     <div class="hero-texto">
       {ANILLO}
