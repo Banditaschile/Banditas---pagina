@@ -190,8 +190,8 @@ def tarjeta(p, lazy=True):
 def portada(productos):
     por_handle = {p['handle']: p for p in productos}
     # 13-12: lo nuevo de diciembre (Excel control ventas, fila 146 en adelante)
-    destacados = ['poleron-chiazzano', 'camisa-santa-croce', 'poleron-antigua', 'poleron-adhara',
-                  'poleron-basilea-banditas', 'poleron-pianta', 'poleron-goma', 'poleron-metauro']
+    destacados = ['bermuda-militar-vigentina', 'poleron-chiazzano', 'camisa-santa-croce', 'poleron-antigua',
+                  'poleron-adhara', 'poleron-basilea-banditas', 'poleron-pianta', 'poleron-goma']
     tiles = ''
     for c in CATEGORIAS:
         f = FOTO_CATEGORIA.get(c)
