@@ -111,16 +111,21 @@
       function marcadasDe(n){ return Array.prototype.map.call(document.querySelectorAll('input[name=' + n + ']:checked'), function(i){ return i.value; }); }
       function cruza(lista, valores){ return !lista.length || valores.some(function(v){ return lista.indexOf(v) >= 0; }); }
       var marcadas = marcadasDe('cat'), tallas = marcadasDe('talla'), colores = marcadasDe('color');
+      var qCruda = (new URLSearchParams(location.search).get('q') || '').trim();
+      var palabras = normal(qCruda).split(/[^a-z0-9]+/).filter(Boolean).map(raiz);
       var n = 0;
       fichas.forEach(function(f){
         var ok = (!activa || f.dataset.categoria === activa) && (!marcadas.length || marcadas.indexOf(f.dataset.categoria) >= 0)
-          && cruza(tallas, (f.dataset.tallas || '').split(' ')) && cruza(colores, (f.dataset.colores || '').split('|'));
+          && cruza(tallas, (f.dataset.tallas || '').split(' ')) && cruza(colores, (f.dataset.colores || '').split('|'))
+          && palabras.every(function(w){ return textoDe(f).indexOf(w) >= 0; });
         f.hidden = !ok; if (ok) n++;
       });
-      if (titulo) titulo.textContent = activa || 'Todo';
+      if (titulo) titulo.textContent = qCruda ? 'Resultados para \u201c' + qCruda + '\u201d' : (activa || 'Todo');
+      if (vacio) vacio.textContent = qCruda ? 'No encontramos productos para \u201c' + qCruda + '\u201d. Prueba con otra palabra, o escríbenos por WhatsApp.' : 'No hay productos con esos filtros. Prueba quitando alguno.';
       if (cuentaCat) cuentaCat.textContent = n + (n === 1 ? ' producto' : ' productos');
       if (vacio) vacio.hidden = n > 0;
     }
+    function textoDe(f){ if (f._texto == null) f._texto = normal([f.textContent, f.dataset.categoria, f.dataset.colores, f.getAttribute('href')].join(' ')); return f._texto; }
     function slug(s){ return s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
     window.addEventListener('hashchange', aplicar);
     document.querySelectorAll('input[name=cat], input[name=talla], input[name=color]').forEach(function(i){ i.addEventListener('change', aplicar); });
@@ -133,4 +138,28 @@
     });
     aplicar();
   }
+  // buscador: la lupa abre un cuadro; los resultados se muestran en /todo?q=...
+  function normal(s){ return (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function raiz(w){ return w.length > 4 ? w.replace(/(es|s)$/, '') : w; }
+  var cuadro = null;
+  function abrirBusca(){
+    if (!cuadro) {
+      cuadro = document.createElement('dialog');
+      cuadro.className = 'busca';
+      cuadro.setAttribute('aria-label', 'Buscar');
+      cuadro.innerHTML = '<form class="busca-form" action="/todo" method="get" role="search">'
+        + '<label for="busca-q" class="busca-titulo">¿Qué buscas?</label>'
+        + '<div class="busca-fila"><input id="busca-q" name="q" type="search" placeholder="Vestido, jeans, polerón, Namrek…" autocomplete="off" enterkeyhint="search" required>'
+        + '<button type="submit" class="busca-ir">Buscar</button></div>'
+        + '<button type="button" class="busca-cerrar" aria-label="Cerrar">\u00d7</button></form>';
+      document.body.appendChild(cuadro);
+      cuadro.querySelector('.busca-cerrar').addEventListener('click', function(){ cuadro.close(); });
+      cuadro.addEventListener('click', function(ev){ if (ev.target === cuadro) cuadro.close(); });
+    }
+    var inp = cuadro.querySelector('input');
+    inp.value = new URLSearchParams(location.search).get('q') || '';
+    if (cuadro.showModal) cuadro.showModal(); else cuadro.setAttribute('open', '');
+    inp.focus(); inp.select();
+  }
+  document.querySelectorAll('button.icono[aria-label="Buscar"]').forEach(function(b){ b.addEventListener('click', abrirBusca); });
 })();
